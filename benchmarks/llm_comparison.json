@@ -1,0 +1,32 @@
+{
+  "fit_n": 256,
+  "test_n": 384,
+  "train_base_rate": 0.6796875,
+  "test_base_rate": 0.6901041666666666,
+  "queue_size": 77,
+  "test_ratings": {
+    "0": 42,
+    "1": 225,
+    "2": 67,
+    "3": 50
+  },
+  "metrics": {
+    "control": {
+      "auc": 0.8590137941969241,
+      "macro_f1": 0.7254180894842834,
+      "precision20": 0.987012987012987,
+      "expected_positives_in_queue": 76.0
+    },
+    "with_pressure": {
+      "auc": 0.858950372601871,
+      "macro_f1": 0.7285240225075746,
+      "precision20": 1.0,
+      "expected_positives_in_queue": 77.0
+    }
+  },
+  "delta_auc": -6.342159505312583e-05,
+  "delta_auc_ci": [
+    -0.007850072942472567,
+    0.007726589688905827
+  ]
+}

@@ -1,0 +1,5 @@
+case	claim	label	evidence_date	source
+hq-rumor	松南營區改作其他用途，表示輝達已經放棄在台北設立總部。	1	2026-11-24	https://tfc-taiwan.org.tw/fact-check-reports/nvidia-taipei-headquarters-songnan-site-rumor-fact-check/
+hq-record	松南營區只是備案，輝達已與台北市政府簽約在北士科設立總部。	0	2026-11-24	https://tfc-taiwan.org.tw/fact-check-reports/nvidia-taipei-headquarters-songnan-site-rumor-fact-check/
+ballot-rumor	台灣以前用過透明的壓克力投票箱，後來才換成紙製的票匭。	1	2026-11-20	https://tfc-taiwan.org.tw/threads-meta-ai-misinformation/
+ballot-record	台灣以前的投票箱也是不透明的，後來才逐步改用紙製的票匭。	0	2026-11-20	https://tfc-taiwan.org.tw/threads-meta-ai-misinformation/
