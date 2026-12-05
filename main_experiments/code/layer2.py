@@ -23,9 +23,9 @@
            held_predictions.tsv.gz（每則 dev / test 訊息各系統的機率）、head_choices.json；
            有 lr_check 時自動和夥伴 results/predictions.tsv.gz、model_summary.json 的 dev / test 結果比對
 
-用法：python experiments/layer2.py --models lr nb svm gbm
-      python experiments/layer2.py --models lr_check --check
-      python experiments/layer2.py --models lr_check lr nb svm gbm --final
+用法：python main_experiments/code/layer2.py --models lr nb svm gbm
+      python main_experiments/code/layer2.py --models lr_check --check
+      python main_experiments/code/layer2.py --models lr_check lr nb svm gbm --final
 """
 
 from __future__ import annotations

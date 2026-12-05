@@ -1,26 +1,54 @@
 # 第 2 部分：主實驗、ensemble、超參數與消融實驗
 
-本資料夾是第 2 部分的交付物：主實驗表、實際預測結果、消融實驗表，以及調參表、成本表、切片表。
+## 這個資料夾在做什麼
+第 1 部分（repo 根目錄的 `scripts/`、`results/`）建好了資料和夥伴的模型（Set A／B／C）。這個資料夾在同一份資料、同一組切分和指標上，回答三個問題：
 
+1. **換別的模型會不會更好？** 試了 LR、線性 SVM、naive Bayes、GBM（強 baseline），以及把它們組合起來的 ensemble。
+2. **調超參數有沒有幫助？** 每個模型都用巢狀 CV 調參，LR 的範圍從夥伴的 4 組擴大到 84 組。
+3. **拿掉某些特徵，表現會怎麼變？** 也就是消融實驗：Set A／B／C，以及一次拿掉一個文風特徵。
+
+**一句話結論：** ours（夥伴的 Set C）明顯贏過強 baseline GBM（test macro-F1 +2.44）。換模型、擴大調參範圍、加文風特徵都沒有讓分類變好；ensemble 只讓「排序」變好（AUC +1.0）。
+
+## 資料夾結構
+```
+main_experiments/
+├── README.md       ← 你正在看的說明
+├── code/           ← 程式：產生下面所有結果（各檔用途見「程式」一節）
+├── tables.md       ← 所有表格（英文，可以直接貼進論文）
+├── *.tsv           ← 同樣的表格，給程式讀的版本
+├── figures/        ← 消融圖
+└── predictions/    ← 每則 dev／test 訊息的實際預測結果
+```
+
+## 共同設定
 - **全部沿用夥伴的設定：** 資料、切分、指標、分類門檻。
   - 48,550 則 Cofacts 訊息，依「家族」切成 train 33,985／dev 4,855／test 9,710 則。
   - CV 用夥伴的同一組 5 折。
   - 分類門檻 = train 的謠言比例（0.7445）。
   - 審核佇列 = 分數最高的 20%（test 為 1,942 則），目標精準度 ≥ 90%。
 - **test 只跑了一次（2026-12-05）。** 模型、超參數範圍、主表的列、要做的比較，都在跑 test 之前定案。
-- **程式與原始結果的位置：**
-  - 數字都由 `experiments/` 的程式產生。
-  - 原始結果放在 `results/main_exp/`（被 gitignore，可以用下面的指令重新產生）。
+- **中間結果** 放在 `results/main_exp/`（被 gitignore），可以用下面的指令重新產生。
 
 ## 重新產生
 ```sh
 conda activate dm-final                # 夥伴 requirements.txt 的版本
 python scripts/reproduce.py core       # 夥伴的流程：下載資料、產生 results/（需要 HF_TOKEN）
-bash experiments/run_all.sh            # 約 2 小時，大部分時間在 GBM 調參
+bash main_experiments/code/run_all.sh  # 約 2 小時，大部分時間在 GBM 調參
 ```
 `run_all.sh` 會先自動確認兩件事：夥伴的 LR 在每一折、dev、test 的結果都跟夥伴完全相同（印出 `CHECK_PASSED`、`FINAL_CHECK_PASSED`）。確認通過後，才產生下面的檔案。
 
-## 檔案
+## 程式（`code/`，依執行順序）
+| 檔案 | 用途 |
+|---|---|
+| `run_all.sh` | 依序執行下面所有程式，從頭重現全部結果 |
+| `common.py` | 共用工具：讀資料、切折、字元特徵。切折、指標、文風特徵都直接用夥伴 `scripts/` 的函式，確保比較公平 |
+| `layer1.py` | 第 1 層文字模型（LR、SVM、NB、GBM）的巢狀 CV 調參，輸出每則訊息的「文字分數」 |
+| `layer2.py` | 第 2 層與 ensemble：組合文字分數與文風特徵，算出主實驗與消融的所有系統。`--check` 和夥伴的結果比對；`--final` 在 dev／test 上各跑一次 |
+| `timing.py` | 量每個模型的訓練與預測時間（成本表） |
+| `tables.py` | 產生 `tables.md`、所有 `.tsv` 與消融圖 |
+| `predictions.py` | 產生 `predictions/` 裡逐則訊息的預測檔與範例 |
+
+## 輸出檔案
 | 檔案 | 內容 |
 |---|---|
 | [tables.md](tables.md) | 下列所有表格的 Markdown 版（英文、粗體為每欄最佳），可以直接貼進論文草稿 |

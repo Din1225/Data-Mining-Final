@@ -22,7 +22,7 @@
   5. 存檔到 results/main_exp/layer1/<model>/：fold<k>.npz / final.npz（分數）與同名 .json（選參紀錄）
      json 最後才寫，當作「這個分區已完成」的記號；重跑時已完成的分區會跳過
 
-用法：python experiments/layer1.py --model lr --jobs 6
+用法：python main_experiments/code/layer1.py --model lr --jobs 6
 """
 
 from __future__ import annotations
