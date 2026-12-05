@@ -1,0 +1,13 @@
+system	column	label	role	cv_macro_f1_mean	cv_roc_auc_mean	cv_precision20_mean	cv_macro_f1_sd	cv_roc_auc_sd	cv_precision20_sd	test_macro_f1	test_roc_auc	test_precision20	test_macro_f1_ci_low	test_macro_f1_ci_high
+majority	majority	Always misinformation	trivial baseline	0.426771	0.500000	0.744505	0.000026	0.000000	0.000081	0.426767	0.500000	0.744490	0.420961	0.432781
+length	length	Length only	simple baseline	0.460253	0.507922	0.745125	0.004142	0.009673	0.013030	0.444272	0.489681	0.738757	0.418860	0.464841
+style	style	Four style cues	simple baseline	0.496668	0.520838	0.749390	0.021055	0.010996	0.018078	0.510655	0.513535	0.740886	0.497564	0.523561
+gbm:A	gbm	Gradient boosting on character n-grams (SVD)	strong baseline	0.746706	0.878968	0.991324	0.004755	0.002676	0.003180	0.747905	0.883727	0.989701	0.737965	0.758167
+nb:A	nb	Naive Bayes, character n-grams	text model	0.733886	0.854214	0.965735	0.009163	0.005078	0.004754	0.736600	0.862025	0.973223	0.725766	0.747763
+svm:A	svm	Linear SVM, character n-grams	text model	0.769414	0.882471	0.985294	0.008992	0.002430	0.002702	0.772359	0.886142	0.985582	0.762103	0.782503
+lr_check:A	lr_A	Logistic regression, character n-grams (Set A)	text model	0.766833	0.884153	0.989853	0.009575	0.002777	0.002290	0.771556	0.887834	0.986612	0.761173	0.781603
+lr:A	lr_wide	Logistic regression, wider hyperparameter grid	text model	0.765075	0.883395	0.989706	0.005831	0.001598	0.002439	0.772102	0.888013	0.987642	0.761628	0.782196
+lr_check:C	ours_C	Ours: character score + four style cues (Set C)	ours	0.766823	0.884127	0.990294	0.008614	0.002757	0.002960	0.772256	0.887806	0.987127	0.761787	0.782101
+ens:mean	ens_mean	Mean of four text models	ensemble	0.767048	0.891288	0.993088	0.007636	0.002482	0.002472	0.771248	0.895590	0.993306	0.760827	0.781415
+ens:stack	ens_stack	Stacking of four text scores	ensemble	0.770245	0.891853	0.992059	0.008388	0.002480	0.003222	0.770223	0.897691	0.992791	0.759719	0.780588
+ens:stack+style	ens_stack_style	Stacking of four text scores + style cues	ensemble	0.770370	0.892261	0.992353	0.008985	0.002312	0.003272	0.772852	0.898165	0.991761	0.762571	0.782980

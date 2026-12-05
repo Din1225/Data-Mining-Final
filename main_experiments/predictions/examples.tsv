@@ -1,0 +1,13 @@
+case	id	label	ours_C_prob	ours_C_rank	gbm_prob	ens_stack_prob	chars	text_start
+Correct: misinformation scored highest	12kmu7thf1y4q	misinformation	0.9998	1	0.9910	0.9999	191	我給您介紹一下兼職的工作內容 審核通過入職後 推廣代購資金由我們公司提供給您 （🚫不需要您任何資金） 您配合派單老師手機線上作業即可 每次派單前您都是先收到薪資
+Correct: misinformation scored highest	20wk5qy0mok5a	misinformation	0.9997	2	0.9972	0.9999	17	好的 那我這邊跟您介紹一下工作內容
+Correct: misinformation scored highest	19e0az9pm5t7c	misinformation	0.9995	3	0.9895	0.9993	80	我們主要的工作內容就是在平台上屏點虛擬貨幣的漲跌 那專員會報指示給我們讓我們去操作 結束後我們只要再群組回報獲利金額即可 那這些收益的金額都是你們可以自由領取的
+Correct: factual message scored lowest	3hh9uqvogq25a	factual	0.0009	9710	0.0576	0.0051	112	9/1起路口大執法 汽機車未禮讓行人最高罰3600元 | 中央通訊社 | LINE TODAY https://today.line.me/tw/v2/arti
+Correct: factual message scored lowest	vbdoaqrtr11l	factual	0.0020	9709	0.0436	0.0058	1132	12月新制上路攸關荷包 3大重點一次看 • Facebook 12月1日起有多項新制上路，包括秋冬防疫專案、交通新制及旅遊補助3大重點，其中有許多都攸關荷包，像
+Correct: factual message scored lowest	pg39o357eoyn	factual	0.0022	9708	0.0291	0.0079	230	普發1萬來了 行政院宣布：11月5日開放登記、11月12日入帳 普發現金領取管道共5類，包括登記入帳、ATM領現、郵局領現、直接入帳、造冊發放。領取時間部分，民
+False alarm: factual message scored highest	5506027832068-rumor	factual	0.9956	268	0.9707	0.9933	552	退休女校長單挑女總統 徐慧芯校長PO文如下： 大哉 竹女 精神不死 硬是要得 徐慧芯 (新竹退休女校長) 鐵血直言，鏗鏘有力！ 妳是總統了！不要只會當好人！不要
+False alarm: factual message scored highest	1v4bakkcfnote	factual	0.9933	471	0.9776	0.9916	52	"""慶祝八八節""永久貓寶寶貼圖免費下載活動!!最後一天哦↓↓ https://goo.gl/caYaEV"
+False alarm: factual message scored highest	1qps18f47qaih	factual	0.9931	488	0.9624	0.9852	8	蔡英文有博士學歷
+Miss: misinformation scored lowest	5507874440254-rumor	misinformation	0.0026	9706	0.0270	0.0056	565	政院提振消費，觀光局補助民眾住宿打7折、每晚最高補助10000元，遊樂園買一送一，下月20日起開放申請。 觀光局副局長張錫聰說，下月20日至明年5月29日止，補
+Miss: misinformation scored lowest	2rrl3erskmu0p	misinformation	0.0237	9626	0.1638	0.0627	94	染病「僵屍鹿」全美24州淪陷 專家：恐傳人 #LINETODAY https://today.line.me/TW/article/eN7zKB?utm_sou
+Miss: misinformation scored lowest	3ap2shzkaraa9	misinformation	0.0282	9604	0.1286	0.0658	123	安全帽裝「行車」竟違法！ 超過「5毫米」會罰 | TVBS | LINE TODAY https://liff.line.me/1454987169-1WAXA
