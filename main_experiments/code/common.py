@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import HashingVectorizer
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # 這個檔案在 main_experiments/code/，往上兩層是 repo 根目錄
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from models import HASH_SIZE, STYLE_NAMES, clean_text, style_values  # noqa: E402

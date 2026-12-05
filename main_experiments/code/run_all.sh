@@ -11,19 +11,19 @@
 #      （同時確認 lr_check 的 dev / test 結果和夥伴完全相同）
 #   5. timing：單執行緒量訓練與預測成本 → results/main_exp/timing.json
 #   6. tables / predictions：輸出 main_experiments/ 的表格、圖與預測檔
-# 用法：bash experiments/run_all.sh
+# 用法：bash main_experiments/code/run_all.sh
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."  # 這個檔案在 main_experiments/code/，回到 repo 根目錄再執行
 PY=${PYTHON:-python}
 
 for model in lr_check nb svm lr; do
-  "$PY" experiments/layer1.py --model "$model" --jobs 6 --threads 4
+  "$PY" main_experiments/code/layer1.py --model "$model" --jobs 6 --threads 4
 done
-"$PY" experiments/layer1.py --model gbm --jobs 6 --threads 2
-"$PY" experiments/layer2.py --models lr_check --check
-"$PY" experiments/layer2.py --models lr_check lr nb svm gbm --tag cv
-"$PY" experiments/layer2.py --models lr_check lr nb svm gbm --final
-"$PY" experiments/timing.py
-"$PY" experiments/tables.py
-"$PY" experiments/predictions.py
+"$PY" main_experiments/code/layer1.py --model gbm --jobs 6 --threads 2
+"$PY" main_experiments/code/layer2.py --models lr_check --check
+"$PY" main_experiments/code/layer2.py --models lr_check lr nb svm gbm --tag cv
+"$PY" main_experiments/code/layer2.py --models lr_check lr nb svm gbm --final
+"$PY" main_experiments/code/timing.py
+"$PY" main_experiments/code/tables.py
+"$PY" main_experiments/code/predictions.py
 echo "MAIN_EXPERIMENTS_DONE"

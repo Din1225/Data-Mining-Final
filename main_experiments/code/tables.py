@@ -15,7 +15,7 @@
   8. 調參表：每個模型的超參數範圍、final 選中的值、5 折選中的值；完整搜尋紀錄另存 tsv
   9. 寫出 main_experiments/tables.md（給人看）與各表 .tsv、figures/（給程式和論文用）
 
-用法：python experiments/tables.py
+用法：python main_experiments/code/tables.py
 """
 
 from __future__ import annotations

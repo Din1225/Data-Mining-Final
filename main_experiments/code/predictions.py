@@ -11,7 +11,7 @@
   4. 例子：ours（Set C）在 test 上最有把握的對與錯，4 種情況各 3 則（同一家族只取一則），
      附 GBM 與 stacking 的機率對照，以及訊息開頭 80 字（Cofacts 資料，CC BY-SA 4.0）
 
-用法：python experiments/predictions.py
+用法：python main_experiments/code/predictions.py
 """
 
 from __future__ import annotations

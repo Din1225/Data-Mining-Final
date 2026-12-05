@@ -13,8 +13,8 @@
   4. 另外量 4 個文風特徵的計算時間（Set C 需要）
   5. 寫到 results/main_exp/timing.json；調參時間（nested CV，平行執行的實際經過時間）直接取自 final.json
 
-用法：python experiments/timing.py
-      python experiments/timing.py --threads 2 --models gbm --out timing_gbm_2threads.json（檢查 gbm 差異的來源）
+用法：python main_experiments/code/timing.py
+      python main_experiments/code/timing.py --threads 2 --models gbm --out timing_gbm_2threads.json（檢查 gbm 差異的來源）
 """
 
 from __future__ import annotations

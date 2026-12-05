@@ -65,6 +65,12 @@ A full run checks 105 values against the reference metrics. To verify existing o
 | `results/significance.json`, `results/effects.tsv`, `results/slices.tsv` | Paired comparisons, conditional feature effects and subgroup metrics |
 | `results/temporal.json`, `results/cue_diagnostic.json`, `results/probes.tsv` | Performance on new 2026 families and score changes when wording is edited |
 
+## Main experiments and ablation
+
+The [`main_experiments/`](main_experiments/README.md) folder compares the classifiers above with a linear SVM, naive Bayes, gradient boosting on SVD components and ensembles of them, widens the hyperparameter search and removes one input group at a time. Every method uses the same family-disjoint folds, metrics and cutoff, and the test partition was scored once. The character score with four style cues beats gradient boosting by 2.44 macro-F1 points (95% family-bootstrap interval 1.67 to 3.21); stacking raises AUC by about one point but not macro-F1.
+
+After `python scripts/reproduce.py core`, run `bash main_experiments/code/run_all.sh` (about two hours on CPU). Code is in `main_experiments/code/`, tables in [`main_experiments/tables.md`](main_experiments/tables.md) and per-message dev and test predictions in `main_experiments/predictions/`.
+
 ## Language-model results
 
 The language-model scorer rates how strongly a message urges the reader to act, buy or forward it, on a scale from 0 to 3. The archived files can be viewed directly on GitHub. They contain 256 development ratings, 384 test ratings and paired test predictions with and without the pressure score. At a review budget of 77 test messages, the control retrieved 76 positive cases and the model with the extra score retrieved 77. [640 ratings](data/reference/llm_ratings.tsv) · [384 paired test predictions](benchmarks/llm_predictions.tsv) · [Evaluation summary](benchmarks/llm_comparison.json)
