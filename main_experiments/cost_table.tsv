@@ -1,0 +1,9 @@
+system	label	settings	search_min	train_s	predict_ms	test_macro_f1	test_roc_auc	test_precision20
+nb:A	Naive Bayes, character n-grams	60	0.586315	5.582205	0.156720	0.736600	0.862025	0.973223
+svm:A	Linear SVM, character n-grams	30	3.068103	10.425326	0.242427	0.772359	0.886142	0.985582
+lr_check:A	Logistic regression, character n-grams (Set A)	4	0.483939	12.431416	0.253297	0.771556	0.887834	0.986612
+lr:A	Logistic regression, wider hyperparameter grid	84	10.214624	13.695725	0.250123	0.772102	0.888013	0.987642
+gbm:A	Gradient boosting on character n-grams (SVD)	54	81.564890	379.531129	0.533701	0.747905	0.883727	0.989701
+lr_check:C	Ours: character score + four style cues (Set C)	4	0.483939	13.393311	0.281600	0.772256	0.887806	0.987127
+ens:stack	Stacking of four text scores	228	95.433931	409.234385	1.182971	0.770223	0.897691	0.992791
+ens:stack+style	Stacking of four text scores + style cues	228	95.433931	410.196280	1.211275	0.772852	0.898165	0.991761

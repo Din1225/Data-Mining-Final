@@ -1,0 +1,13 @@
+column	system	label	role
+majority	majority	Always misinformation	trivial baseline
+length	length	Length only	simple baseline
+style	style	Four style cues	simple baseline
+gbm	gbm:A	Gradient boosting on character n-grams (SVD)	strong baseline
+nb	nb:A	Naive Bayes, character n-grams	text model
+svm	svm:A	Linear SVM, character n-grams	text model
+lr_A	lr_check:A	Logistic regression, character n-grams (Set A)	text model
+lr_wide	lr:A	Logistic regression, wider hyperparameter grid	text model
+ours_C	lr_check:C	Ours: character score + four style cues (Set C)	ours
+ens_mean	ens:mean	Mean of four text models	ensemble
+ens_stack	ens:stack	Stacking of four text scores	ensemble
+ens_stack_style	ens:stack+style	Stacking of four text scores + style cues	ensemble
